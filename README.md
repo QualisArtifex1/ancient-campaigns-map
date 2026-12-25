@@ -33,6 +33,7 @@ In the repository, open Settings > Pages, choose "Deploy from a branch", then `m
 | `data/areas.json` | Caesar's regions of Gaul |
 | `figures.js` | Battle plans and diagrams |
 | `app.js`, `app.css` | The map and the panel |
+| `photos/` | Photographs shown at the stops (credits in CREDITS.md) |
 | `tiles/` | Satellite pictures and heights, packed in sheets |
 
 ## Sources and credits

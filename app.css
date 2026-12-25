@@ -93,3 +93,7 @@ blockquote button.w:focus-visible{outline:3px solid var(--sky);outline-offset:3p
 blockquote details{margin-top:8px}blockquote details [lang]{font-size:18px;line-height:1.5;color:#fff}
 mark{background:var(--ochre);color:#2c0a09;padding:0 2px}
 .ph{margin:0;padding-left:18px}.ph a{color:var(--ochre);display:inline-block;padding:8px 0}
+/* real photographs, edge to edge in the panel */
+.photo{margin:18px -24px}.photo img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;background:var(--deep)}
+.photo figcaption{margin:0;padding:10px 24px 0;font-size:16px;line-height:1.4}.photo small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}.photo a{color:inherit}
+@media(max-width:760px){.photo{margin-inline:-18px}.photo figcaption{padding-inline:18px}}

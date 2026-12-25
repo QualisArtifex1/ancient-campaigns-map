@@ -167,6 +167,7 @@ function view(s, fly) {
   s.mark ? dot.setLngLat(s.mark).addTo(map) : dot.remove();
   fly && !calm ? map.flyTo({ ...v, duration: 4200, curve: 1.3, essential: true }) : map.jumpTo(v);
 }
+const photo = p => p ? `<figure class="photo"><img src="photos/${esc(p.f)}.jpg" width="${+p.w}" height="${+p.h}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)}<small>Photo: <a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(p.by)}</a>, ${p.lu ? `<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a>` : esc(p.lic)}, Wikimedia Commons</small></figcaption></figure>` : '';
 const figure = f => f ? `<figure><h4>${esc(FIG[f].t)}</h4>${FIG[f].svg}<figcaption class="src">${esc(FIG[f].cap)}</figcaption></figure>` : '';
 function whole(s) { // the full chapter, with this stop's sentence marked
   if (!s.full) return '';
@@ -219,10 +220,11 @@ function bindProfile(p) {
 function show(i, fly = true) {
   n = i; const s = ev.steps[i], q = s.q;
   $('body').innerHTML = `<p class="date">${esc(s.d)}</p><h3>${esc(s.t)}</h3><p>${esc(s.text)}</p>` +
+    photo(s.img) +
     (q ? `<blockquote><p lang="la">${latin(q.la)}</p><button id="tr" aria-expanded="false">Show translation</button><p class="en" id="en" hidden>${esc(q.en)}</p><cite>${esc(q.ref)}</cite>${whole(s)}</blockquote>` : '') +
     figure(s.plan) + figure(s.fig) +
     (s.chart ? chart(s.chart) : '') + (s.profile ? profile(s.profile) : '') +
-    (s.ph ? `<h4>Photographs</h4><ul class="ph">${s.ph.map(x => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul><p class="src">Opens Wikimedia Commons, a free photo library.</p>` : '') +
+    (s.ph ? `<h4>More photographs</h4><ul class="ph">${s.ph.map(x => `<li><a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a></li>`).join('')}</ul><p class="src">Opens Wikimedia Commons, a free photo library.</p>` : '') +
     `<dl>${(s.km ? [['Route on this map', `About ${fmt(Math.round(s.km / 10) * 10)} km since the last stop`]] : []).concat(s.facts || []).map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>` +
     (s.note ? `<p class="src">${esc(s.note)}</p>` : '');
   $('body').scrollTop = 0;
@@ -267,7 +269,7 @@ function route() { const m = location.hash.match(/^#([a-z0-9]+)-(\d+)$/); if (m 
 /* ---------- start ---------- */
 (async () => {
   try {
-    const get = f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw Error(f); return r.json(); });
+    const get = f => fetch(`data/${f}.json?v=photos-1`).then(r => { if (!r.ok) throw Error(f); return r.json(); });
     const [t, e, rivers, rome, places, areas] = await Promise.all(['tiles', 'events', 'rivers', 'rome60', 'places', 'areas'].map(get).concat(document.fonts.load('600 24px "Source Sans 3"').catch(() => 0)));
     have = t; EV = e;
     $('events').innerHTML = EV.map(v => `<button data-id="${esc(v.id)}"><b>${esc(v.t)}</b><i>${esc(v.d)}, ${v.steps.length} stops</i>${esc(v.blurb)}</button>`).join('');
