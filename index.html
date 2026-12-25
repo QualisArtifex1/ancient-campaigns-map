@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ancient campaigns map</title>
+<meta name="claude:search" content="An interactive 3D map of ancient history for Latin students. Pick Caesar’s Gaul (Bellum Gallicum 1.1–1.7), the Gallic War, one of the three Punic Wars, the Roman Civil War or Alexander the Great, then step through each event as the map flies to the place over real satellite imagery and mountains. Stops have Latin with translations, charts, height profiles and battle plans. Also: story map, history atlas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<main id="map" aria-label="Map"><p id="load">Loading the map…</p></main>
+<div id="tools">
+  <button id="tilt" aria-pressed="true">3D</button>
+  <button id="modern" aria-pressed="false">Modern names</button>
+  <button id="rome" aria-pressed="false">Roman land, 60 BC</button>
+</div>
+<p id="key" hidden></p>
+<section id="panel" aria-live="polite">
+  <div id="pick">
+    <h1>Ancient campaigns map</h1>
+    <p>Choose an event. The map will take you through it, place by place.</p>
+    <div id="events"></div>
+    <p class="hint">Tap the map at any time to read the height of the ground there. Drag to move, pinch or scroll to zoom.</p>
+    <details><summary>Where the map and text come from</summary>
+      <ul>
+        <li>Satellite picture: NASA Blue Marble, about 600 m per pixel at the equator. It shows the land today, so some coasts, reservoirs and river courses differ from antiquity.</li>
+        <li>Heights: USGS GTOPO30, about 1 km between points. Mountains are drawn 1.6 times taller than life; the heights shown in numbers are true. Narrow peaks and passes can read lower than they really are.</li>
+        <li>Rivers: Natural Earth. Ancient places: mostly from the Pleiades gazetteer (CC BY).</li>
+        <li>Roman territory: Ancient World Mapping Center (CC BY-NC), via S. Heath.</li>
+        <li>Latin: Perseus Digital Library texts of Caesar, Livy, Curtius, Suetonius, Florus and Nepos. “…” marks a cut. The English translations were written for this page.</li>
+        <li>Routes join known places. The roads between them are reconstructions.</li>
+      </ul></details>
+  </div>
+  <div id="tour" hidden>
+    <header><button id="back">All events</button><h2 id="ev"></h2><nav id="dots" aria-label="Stops"></nav></header>
+    <article id="body"></article>
+    <footer><button id="prev">Back</button><button id="play">Play</button><button id="next">Next</button></footer>
+  </div>
+</section>
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="figures.js"></script>
+<script src="app.js"></script>
+</body></html>
